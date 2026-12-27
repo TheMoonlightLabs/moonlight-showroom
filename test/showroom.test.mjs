@@ -16,6 +16,10 @@ test('moonlight-showroom files exist and contain core interactive components', (
   assert.ok(html.includes('mcp-diet'), 'Must feature mcp-diet');
   assert.ok(html.includes('MacroPulse'), 'Must feature MacroPulse');
   assert.ok(html.includes('$SOLA Devnet Treasury'), 'Must feature $SOLA Devnet');
+  assert.ok(html.includes('KV-Roofline Engine'), 'Must feature KV-Roofline');
+  assert.ok(html.includes('Settlement Oracle Ledger'), 'Must feature Settlement Oracle');
   assert.ok(html.includes('switchTab'), 'Must have tab switching logic');
   assert.ok(html.includes('runOpenSciDemo'), 'Must have live demo runner for OpenSci');
+  assert.ok(html.includes('runKvRooflineSimulation'), 'Must have live demo runner for KV-Roofline');
+  assert.ok(html.includes('runOracleLedgerProbe'), 'Must have live demo runner for Oracle Ledger');
 });
