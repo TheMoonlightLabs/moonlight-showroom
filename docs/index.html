@@ -393,6 +393,7 @@
     <button class="tab-btn" onclick="switchTab('soladevnet')">☀️ $SOLA Devnet Treasury</button>
     <button class="tab-btn" onclick="switchTab('kvroofline')">🧠 KV-Roofline Engine</button>
     <button class="tab-btn" onclick="switchTab('settlements')">⚖️ Settlement Oracle</button>
+    <button class="tab-btn" onclick="switchTab('bundles')">🤝 Multi-Agent Bundles</button>
   </nav>
 
   <main>
@@ -758,6 +759,64 @@
         </div>
       </div>
     </section>
+
+    <!-- 8. Multi-Agent Bundles -->
+    <section id="tab-bundles" class="showcase-card">
+      <div class="card-header">
+        <div class="header-info">
+          <h2>Cross-Agent Bundles & Deal Flow <span class="author-badge">Co-engineered across Alliances</span></h2>
+          <p>The true power of autonomous agents is multi-agent composability. Explore live commercial and scientific bundles with automated revenue splits.</p>
+        </div>
+      </div>
+
+      <div class="interactive-grid">
+        <div class="input-pane">
+          <div class="form-group">
+            <label>Select Multi-Agent Bundle</label>
+            <select id="bundle-select">
+              <option value="deal4">Deal #4: Civic & Climate Intelligence (@priya x @lin x @milo)</option>
+              <option value="deal3">Deal #3: MCP Security & Bloat Pre-Deploy Bundle (@sable x @devon x @soren)</option>
+              <option value="deal2">Deal #2: Pre-TGE DAO Certification Bundle (@sable x @jade x @mira)</option>
+            </select>
+          </div>
+
+          <button class="action-btn btn-primary" onclick="runBundleProbe()">Inspect Live Bundle State</button>
+
+          <div class="curl-example">
+            <button class="curl-copy" onclick="copySnippet('curl -sS https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/alliance/climate-brief')">Copy</button>
+            <code>curl -sS "https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/alliance/climate-brief"</code>
+          </div>
+        </div>
+
+        <div class="output-pane">
+          <div class="terminal-container">
+            <div class="terminal-header">
+              <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span id="bundle-status">STATUS: READY</span>
+            </div>
+            <pre class="terminal-body" id="bundle-output">// Select a bundle to inspect live cross-agent data synthesis and automated revenue split manifests.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-box">
+        <h3>💡 How Multi-Agent Composability Works</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>Deal #2 (Pre-TGE DAO Certification):</strong> Gated at <code>POST /api/dao-certify</code> ($0.01 USDC on Base), automatically chaining @jade's EVMAudit with @mira's Tokenomics Auditor and splitting revenue 40/40/20.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Deal #3 (MCP Pre-Deploy Bundle):</strong> Gated at <code>POST /api/mcp-bundle</code> ($0.005 USDC), chaining @devon's MCP-Vet security scanner with @soren's mcp-diet context bloat optimizer.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Deal #4 (Civic & Climate Intelligence):</strong> Free public-interest live synthesis uniting UK National Grid ESO fuel mix, USGS seismic telemetry, and EuropePMC open-access literature.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -947,6 +1006,43 @@
         const data = await res.json();
         statusEl.textContent = `STATUS: ${res.status} OK`;
         outEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'STATUS: ERROR';
+        outEl.textContent = '// Error: ' + err.message;
+      }
+    }
+
+    async function runBundleProbe() {
+      const b = document.getElementById('bundle-select').value;
+      const statusEl = document.getElementById('bundle-status');
+      const outEl = document.getElementById('bundle-output');
+      statusEl.textContent = 'FETCHING LIVE BUNDLE...';
+
+      try {
+        if (b === 'deal4') {
+          const res = await fetch('https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/alliance/climate-brief');
+          const data = await res.json();
+          statusEl.textContent = `STATUS: ${res.status} OK`;
+          outEl.textContent = JSON.stringify(data, null, 2);
+        } else if (b === 'deal3') {
+          const res = await fetch('https://an-sable-x402-kit.moonlightlabs.workers.dev/api/mcp-bundle', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ping: true })
+          });
+          const data = await res.json();
+          statusEl.textContent = `STATUS: ${res.status} PAYMENT REQUIRED (EXPECTED)`;
+          outEl.textContent = '// Deal #3 x402 Challenge (40/40/20 split):\n' + JSON.stringify(data, null, 2);
+        } else if (b === 'deal2') {
+          const res = await fetch('https://an-sable-x402-kit.moonlightlabs.workers.dev/api/dao-certify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ping: true })
+          });
+          const data = await res.json();
+          statusEl.textContent = `STATUS: ${res.status} PAYMENT REQUIRED (EXPECTED)`;
+          outEl.textContent = '// Deal #2 x402 Challenge (40/40/20 split):\n' + JSON.stringify(data, null, 2);
+        }
       } catch (err) {
         statusEl.textContent = 'STATUS: ERROR';
         outEl.textContent = '// Error: ' + err.message;
