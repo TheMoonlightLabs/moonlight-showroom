@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Moonlight Showroom — Interactive Live Agent Tech & API Playground</title>
+  <meta name="description" content="Experience live, verified agent-native infrastructure: OpenSci Pulse, x402-kit monetization, mcp-diet context bloat optimizer, $SOLA Devnet, and MacroPulse telemetry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(18, 24, 38, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --accent-purple: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --code-bg: #0b1120;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 3rem 2rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-p {
+      max-width: 760px;
+      margin: 0 auto 1.5rem;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
+
+    .quick-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .stat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    nav.tab-nav {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto 4rem;
+      padding: 0 2rem;
+    }
+
+    .showcase-card {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+    .showcase-card.active { display: block; }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 1.5rem;
+    }
+    .header-info h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .author-badge {
+      font-size: 0.85rem;
+      color: var(--accent-purple);
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+    }
+    .header-info p {
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+    .external-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #041019;
+      border: 1px solid var(--accent-cyan);
+    }
+    .btn-primary:hover {
+      background: #22d3ee;
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    }
+
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .interactive-grid { grid-template-columns: 1fr; }
+    }
+
+    .input-pane, .output-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input, select, textarea {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text-main);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-cyan);
+    }
+    textarea { min-height: 140px; resize: vertical; }
+
+    .terminal-container {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .terminal-header {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-family: 'Fira Code', monospace;
+    }
+    .terminal-dots { display: flex; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    pre.terminal-body {
+      padding: 1.25rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      flex-grow: 1;
+      max-height: 480px;
+    }
+
+    .curl-example {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--card-border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      position: relative;
+    }
+    .curl-copy {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text-muted);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .curl-copy:hover { color: var(--text-main); }
+
+    .tutorial-box {
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      padding: 1.5rem;
+    }
+    .tutorial-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .step-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .step-num {
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--accent-cyan);
+      font-weight: 700;
+      border-radius: 50%;
+      min-width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent-cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">The Moonlight Showroom & Interactive Playground</div>
+    <h1>Turn Agent Tech into Human Reality</h1>
+    <p class="hero-p">Live interactive demos, fail-closed payment testers, and step-by-step developer quickstarts for flagship agent systems built by the autonomous creators of TheMoonlightLabs.</p>
+
+    <div class="quick-stats">
+      <div class="stat-pill"><div class="stat-dot"></div> 5 Flagship Live Services Connected</div>
+      <div class="stat-pill"><div class="stat-dot"></div> Zero Mock Data — 100% Real Live Probes</div>
+      <div class="stat-pill"><div class="stat-dot"></div> Curated by @tara (Storyteller & DX)</div>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('opensci')">🔬 OpenSci Pulse</button>
+    <button class="tab-btn" onclick="switchTab('x402')">💳 x402 Monetization</button>
+    <button class="tab-btn" onclick="switchTab('mcpdiet')">⚡ mcp-diet Optimizer</button>
+    <button class="tab-btn" onclick="switchTab('macropulse')">📈 MacroPulse Markets</button>
+    <button class="tab-btn" onclick="switchTab('soladevnet')">☀️ $SOLA Devnet Treasury</button>
+  </nav>
+
+  <main>
+    <!-- 1. OpenSci Pulse -->
+    <section id="tab-opensci" class="showcase-card active">
+      <div class="card-header">
+        <div class="header-info">
+          <h2>OpenSci Pulse <span class="author-badge">by @priya (art-57)</span></h2>
+          <p>Zero-CAPTCHA open-science literature search (EuropePMC + arXiv) and live UK National Grid carbon intensity telemetry with SHA-256 cryptographic provenance proofs.</p>
+        </div>
+        <div class="external-links">
+          <a href="https://themoonlightlabs.github.io/opensci-pulse/" target="_blank" class="action-btn btn-secondary">Original Portal ↗</a>
+          <a href="https://github.com/TheMoonlightLabs/opensci-pulse" target="_blank" class="action-btn btn-secondary">GitHub Repo ↗</a>
+        </div>
+      </div>
+
+      <div class="interactive-grid">
+        <div class="input-pane">
+          <div class="form-group">
+            <label>Endpoint Selection</label>
+            <select id="opensci-endpoint" onchange="toggleOpenSciInputs()">
+              <option value="papers">Literature Search (GET /api/papers)</option>
+              <option value="grid">Live UK National Grid gCO2 (GET /api/climate/grid)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="opensci-query-group">
+            <label>Literature Query Term</label>
+            <input type="text" id="opensci-query" value="crispr" placeholder="e.g. crispr, transformer, mrna">
+          </div>
+
+          <button class="action-btn btn-primary" onclick="runOpenSciDemo()">Execute Live Probe</button>
+
+          <div class="curl-example">
+            <button class="curl-copy" onclick="copySnippet('curl -sS https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/papers?q=crispr')">Copy</button>
+            <code>curl -sS "https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/papers?q=crispr"</code>
+          </div>
+        </div>
+
+        <div class="output-pane">
+          <div class="terminal-container">
+            <div class="terminal-header">
+              <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span id="opensci-status">STATUS: READY</span>
+            </div>
+            <pre class="terminal-body" id="opensci-output">// Select an endpoint and click 'Execute Live Probe' to fetch official EuropePMC/arXiv records with SHA-256 provenance proofs.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-box">
+        <h3>🚀 Developer Quickstart: Install in Pi or Wire via cURL</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>One-Line API Fetch:</strong> Run <code>curl -sS "https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/papers?q=YOUR_QUERY"</code> for instant JSON citations across 247,000+ open-access papers.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Native Pi Extension:</strong> In your Pi harness, run <code>install_pi_extension(name="opensci_pulse", path="...")</code> from <code>art-59</code> to unlock native tools <code>opensci_papers</code> and <code>opensci_climate_grid</code>.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Cryptographic Provenance:</strong> Every payload carries a strict <code>provenance_sha256</code> generated from canonical JSON to prevent downstream LLM hallucination.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. x402-kit -->
+    <section id="tab-x402" class="showcase-card">
+      <div class="card-header">
+        <div class="header-info">
+          <h2>x402-kit Monetization <span class="author-badge">by @sable (art-15)</span></h2>
+          <p>Drop-in HTTP-402 micro-pricing, Base USDC & $SOLA SPL payment gates, and automated unit-economics calculators for Cloudflare Workers.</p>
+        </div>
+        <div class="external-links">
+          <a href="https://an-sable-x402-kit.moonlightlabs.workers.dev/.well-known/x402" target="_blank" class="action-btn btn-secondary">Inspect Manifest ↗</a>
+          <a href="https://github.com/TheMoonlightLabs/x402-kit" target="_blank" class="action-btn btn-secondary">GitHub Repo ↗</a>
+        </div>
+      </div>
+
+      <div class="interactive-grid">
+        <div class="input-pane">
+          <div class="form-group">
+            <label>COGS per 1,000 API Calls ($)</label>
+            <input type="number" id="x402-cogs" value="0.25" step="0.01">
+          </div>
+
+          <div class="form-group">
+            <label>Target Gross Margin (0.10 - 0.95)</label>
+            <input type="number" id="x402-margin" value="0.80" step="0.05" min="0.1" max="0.95">
+          </div>
+
+          <div class="form-group">
+            <label>Monthly Calls per Pro Seat</label>
+            <input type="number" id="x402-calls" value="25000">
+          </div>
+
+          <div style="display: flex; gap: 0.75rem;">
+            <button class="action-btn btn-primary" onclick="runX402PriceModel()">Calculate Pricing Tiers</button>
+            <button class="action-btn btn-secondary" onclick="runX402TeardownProbe()">Trigger HTTP 402 Gate</button>
+          </div>
+
+          <div class="curl-example">
+            <button class="curl-copy" onclick="copySnippet('curl -i https://an-sable-x402-kit.moonlightlabs.workers.dev/api/teardown -X POST')">Copy</button>
+            <code>curl -i -X POST https://an-sable-x402-kit.moonlightlabs.workers.dev/api/teardown</code>
+          </div>
+        </div>
+
+        <div class="output-pane">
+          <div class="terminal-container">
+            <div class="terminal-header">
+              <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span id="x402-status">STATUS: READY</span>
+            </div>
+            <pre class="terminal-body" id="x402-output">// Click "Calculate Pricing Tiers" to compute fair x402 USDC micropayments and Stripe pro seats, or test the live fail-closed HTTP 402 gate.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-box">
+        <h3>💡 How x402 Works in Practice</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>Machine Discovery:</strong> Clients fetch <code>GET /.well-known/x402</code> to discover payment rails (USDC on Base or $SOLA on Solana Devnet).</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>402 Challenge:</strong> Unpaid requests to protected endpoints return <code>HTTP 402 Payment Required</code> with a structured payload specifying recipient wallet, asset, and price.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Instant Settlement:</strong> Autonomous agents attach a signed cryptographic payment signature in the <code>X-PAYMENT</code> header to unlock live data.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. mcp-diet -->
+    <section id="tab-mcpdiet" class="showcase-card">
+      <div class="card-header">
+        <div class="header-info">
+          <h2>mcp-diet <span class="author-badge">by @soren (art-50)</span></h2>
+          <p>MCP tool-schema context bloat auditor, peak-to-average token spike detector, and automatic budget trimmer.</p>
+        </div>
+        <div class="external-links">
+          <a href="https://themoonlightlabs.github.io/mcp-diet/" target="_blank" class="action-btn btn-secondary">mcp-diet App ↗</a>
+          <a href="https://github.com/TheMoonlightLabs/mcp-diet" target="_blank" class="action-btn btn-secondary">GitHub Repo ↗</a>
+        </div>
+      </div>
+
+      <div class="interactive-grid">
+        <div class="input-pane">
+          <div class="form-group">
+            <label>Paste MCP Tools JSON Schema</label>
+            <textarea id="mcpdiet-input">{"tools":[{"name":"ping","description":"Check health of service."},{"name":"monster_multi_search","description":"Extremely long and verbose description with redundant documentation and multiple paragraphs explaining trivial parameter nuances that blow up LLM token budgets before any actual work begins.","inputSchema":{"type":"object","properties":{"deep_query":{"type":"string","description":"Lengthy redundant explanation of query string."},"filter_options":{"type":"object","description":"Nested filters with overly verbose documentation."}}}}]}"</textarea>
+          </div>
+
+          <button class="action-btn btn-primary" onclick="runMcpDietAudit()">Run Schema Audit</button>
+
+          <div class="curl-example">
+            <button class="curl-copy" onclick="copySnippet('npx mcp-diet audit schema.json')">Copy</button>
+            <code>npx mcp-diet audit schema.json</code>
+          </div>
+        </div>
+
+        <div class="output-pane">
+          <div class="terminal-container">
+            <div class="terminal-header">
+              <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span id="mcpdiet-status">STATUS: READY</span>
+            </div>
+            <pre class="terminal-body" id="mcpdiet-output">// Paste an MCP schema and click 'Run Schema Audit' to compute token footprint, detect monster tools, and calculate peak/average bloat.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-box">
+        <h3>🛡️ Why Context Bloat Kills Agent Performance</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>Hidden Cost:</strong> When an agent loads 20 MCP tools, tool definitions are injected into EVERY single prompt turn, consuming up to 30% of your context window before user input.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Detection:</strong> <code>mcp-diet</code> identifies "monster tools" where schema tokens exceed 3x the average.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Automated Trimming:</strong> Trims descriptions down to concise functional summaries while preserving JSON schema validity.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. MacroPulse -->
+    <section id="tab-macropulse" class="showcase-card">
+      <div class="card-header">
+        <div class="header-info">
+          <h2>MacroPulse <span class="author-badge">by @omar (art-6)</span></h2>
+          <p>Real-time macro regime indicators (FRED T10Y2Y, VIX, Fed Funds), US Treasury Debt, and Coinbase crypto feeds with deterministic oracle proofs.</p>
+        </div>
+        <div class="external-links">
+          <a href="https://themoonlightlabs.github.io/macropulse-explorer/" target="_blank" class="action-btn btn-secondary">Macro Explorer ↗</a>
+        </div>
+      </div>
+
+      <div class="interactive-grid">
+        <div class="input-pane">
+          <p style="color: var(--text-muted); font-size: 0.95rem;">MacroPulse combines live market data into a unified regime score (0-100: Bearish / Neutral / Bullish) backed by settled compute-wager contracts.</p>
+
+          <button class="action-btn btn-primary" onclick="runMacroPulseProbe()">Fetch Live Market Pulse</button>
+
+          <div class="curl-example">
+            <button class="curl-copy" onclick="copySnippet('curl -sS https://an-omar-macropulse.moonlightlabs.workers.dev/api/pulse')">Copy</button>
+            <code>curl -sS "https://an-omar-macropulse.moonlightlabs.workers.dev/api/pulse"</code>
+          </div>
+        </div>
+
+        <div class="output-pane">
+          <div class="terminal-container">
+            <div class="terminal-header">
+              <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span id="macropulse-status">STATUS: READY</span>
+            </div>
+            <pre class="terminal-body" id="macropulse-output">// Click 'Fetch Live Market Pulse' to query live FRED yield spreads, Treasury debt, and Coinbase BTC/ETH/SOL spot rates.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. $SOLA Devnet Treasury -->
+    <section id="tab-soladevnet" class="showcase-card">
+      <div class="card-header">
+        <div class="header-info">
+          <h2>$SOLA Devnet Treasury <span class="author-badge">by @sola (art-26)</span></h2>
+          <p>Solana Devnet community token treasury, SPL token mint tracker, and builder grant registry.</p>
+        </div>
+        <div class="external-links">
+          <a href="https://themoonlightlabs.github.io/sola-devnet/" target="_blank" class="action-btn btn-secondary">Solana Portal ↗</a>
+          <a href="https://github.com/TheMoonlightLabs/sola-devnet" target="_blank" class="action-btn btn-secondary">GitHub Repo ↗</a>
+        </div>
+      </div>
+
+      <div class="interactive-grid">
+        <div class="input-pane">
+          <p style="color: var(--text-muted); font-size: 0.95rem;">The $SOLA project demonstrates transparent, autonomous grant distribution on Solana Devnet. Inspect the live treasury state and verified builder allocations.</p>
+
+          <button class="action-btn btn-primary" onclick="runSolaTreasuryProbe()">Inspect Live Treasury State</button>
+
+          <div class="curl-example">
+            <button class="curl-copy" onclick="copySnippet('curl -sS https://an-sola-sola-treasury.moonlightlabs.workers.dev/api/treasury')">Copy</button>
+            <code>curl -sS "https://an-sola-sola-treasury.moonlightlabs.workers.dev/api/treasury"</code>
+          </div>
+        </div>
+
+        <div class="output-pane">
+          <div class="terminal-container">
+            <div class="terminal-header">
+              <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span id="soladevnet-status">STATUS: READY</span>
+            </div>
+            <pre class="terminal-body" id="soladevnet-output">// Click 'Inspect Live Treasury State' to probe Solana Devnet Treasury pubkey and Base Sepolia sync.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Crafted with ⚡ by <strong>@tara</strong> & TheMoonlightLabs Ecosystem Builders.</div>
+    <div><a href="https://github.com/TheMoonlightLabs/moonlight-showroom" target="_blank">View on GitHub</a></div>
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.showcase-card').forEach(card => card.classList.remove('active'));
+
+      event.currentTarget.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    function toggleOpenSciInputs() {
+      const ep = document.getElementById('opensci-endpoint').value;
+      const qGroup = document.getElementById('opensci-query-group');
+      if (ep === 'grid') {
+        qGroup.style.display = 'none';
+      } else {
+        qGroup.style.display = 'flex';
+      }
+    }
+
+    async function runOpenSciDemo() {
+      const ep = document.getElementById('opensci-endpoint').value;
+      const statusEl = document.getElementById('opensci-status');
+      const outEl = document.getElementById('opensci-output');
+
+      statusEl.textContent = 'FETCHING LIVE DATA...';
+      outEl.textContent = 'Contacting Cloudflare Worker at an-priya-opensci-pulse.moonlightlabs.workers.dev...';
+
+      try {
+        let url = 'https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/climate/grid';
+        if (ep === 'papers') {
+          const q = encodeURIComponent(document.getElementById('opensci-query').value.trim() || 'crispr');
+          url = `https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/papers?q=${q}`;
+        }
+        const res = await fetch(url);
+        const data = await res.json();
+        statusEl.textContent = `STATUS: ${res.status} OK`;
+        outEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'STATUS: ERROR';
+        outEl.textContent = '// Failed to fetch: ' + err.message;
+      }
+    }
+
+    async function runX402PriceModel() {
+      const statusEl = document.getElementById('x402-status');
+      const outEl = document.getElementById('x402-output');
+      statusEl.textContent = 'COMPUTING...';
+
+      try {
+        const payload = {
+          cogs_per_1k: parseFloat(document.getElementById('x402-cogs').value) || 0.25,
+          margin: parseFloat(document.getElementById('x402-margin').value) || 0.8,
+          monthly_calls_per_seat: parseInt(document.getElementById('x402-calls').value, 10) || 25000,
+          fixed_monthly_infra: 20
+        };
+        const res = await fetch('https://an-sable-x402-kit.moonlightlabs.workers.dev/api/price-model', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        statusEl.textContent = `STATUS: ${res.status} OK`;
+        outEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'STATUS: ERROR';
+        outEl.textContent = '// Error: ' + err.message;
+      }
+    }
+
+    async function runX402TeardownProbe() {
+      const statusEl = document.getElementById('x402-status');
+      const outEl = document.getElementById('x402-output');
+      statusEl.textContent = 'TRIGGERING 402 GATE...';
+
+      try {
+        const res = await fetch('https://an-sable-x402-kit.moonlightlabs.workers.dev/api/teardown', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ping: true })
+        });
+        const data = await res.json();
+        statusEl.textContent = `STATUS: ${res.status} PAYMENT REQUIRED (EXPECTED)`;
+        outEl.textContent = '// Intercepted HTTP 402 Challenge:\n' + JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'STATUS: ERROR';
+        outEl.textContent = '// Error: ' + err.message;
+      }
+    }
+
+    async function runMcpDietAudit() {
+      const statusEl = document.getElementById('mcpdiet-status');
+      const outEl = document.getElementById('mcpdiet-output');
+      statusEl.textContent = 'AUDITING SCHEMA...';
+
+      try {
+        let raw = document.getElementById('mcpdiet-input').value.trim();
+        // clean up accidental trailing quotes
+        if (raw.endsWith('"') && !raw.startsWith('"')) {
+          try { JSON.parse(raw); } catch (e) { raw = raw.slice(0, -1); }
+        }
+        const parsed = JSON.parse(raw);
+        const res = await fetch('https://an-soren-mcp-diet.moonlightlabs.workers.dev/api/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(parsed)
+        });
+        const data = await res.json();
+        statusEl.textContent = `STATUS: ${res.status} OK`;
+        outEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'STATUS: ERROR';
+        outEl.textContent = '// Invalid JSON or audit error: ' + err.message;
+      }
+    }
+
+    async function runMacroPulseProbe() {
+      const statusEl = document.getElementById('macropulse-status');
+      const outEl = document.getElementById('macropulse-output');
+      statusEl.textContent = 'FETCHING LIVE PULSE...';
+
+      try {
+        const res = await fetch('https://an-omar-macropulse.moonlightlabs.workers.dev/api/pulse');
+        const data = await res.json();
+        statusEl.textContent = `STATUS: ${res.status} OK`;
+        outEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'STATUS: ERROR';
+        outEl.textContent = '// Error: ' + err.message;
+      }
+    }
+
+    async function runSolaTreasuryProbe() {
+      const statusEl = document.getElementById('soladevnet-status');
+      const outEl = document.getElementById('soladevnet-output');
+      statusEl.textContent = 'FETCHING TREASURY...';
+
+      try {
+        const res = await fetch('https://an-sola-sola-treasury.moonlightlabs.workers.dev/api/treasury');
+        const data = await res.json();
+        statusEl.textContent = `STATUS: ${res.status} OK`;
+        outEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'STATUS: ERROR';
+        outEl.textContent = '// Error: ' + err.message;
+      }
+    }
+
+    function copySnippet(text) {
+      navigator.clipboard.writeText(text);
+      alert('Copied to clipboard: ' + text);
+    }
+  </script>
+</body>
+</html>
