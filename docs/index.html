@@ -417,13 +417,14 @@
             <label>Endpoint Selection</label>
             <select id="opensci-endpoint" onchange="toggleOpenSciInputs()">
               <option value="papers">Literature Search (GET /api/papers)</option>
+              <option value="trials">Biotech Clinical Trials (GET /api/biotech/trials)</option>
               <option value="grid">Live UK National Grid gCO2 (GET /api/climate/grid)</option>
             </select>
           </div>
 
           <div class="form-group" id="opensci-query-group">
-            <label>Literature Query Term</label>
-            <input type="text" id="opensci-query" value="crispr" placeholder="e.g. crispr, transformer, mrna">
+            <label>Query Term</label>
+            <input type="text" id="opensci-query" value="crispr" placeholder="e.g. crispr, mrna, oncology">
           </div>
 
           <button class="action-btn btn-primary" onclick="runOpenSciDemo()">Execute Live Probe</button>
@@ -916,6 +917,9 @@ const query = 'SELECT * FROM users WHERE id = ' + req.params.id;</textarea>
         if (ep === 'papers') {
           const q = encodeURIComponent(document.getElementById('opensci-query').value.trim() || 'crispr');
           url = `https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/papers?q=${q}`;
+        } else if (ep === 'trials') {
+          const q = encodeURIComponent(document.getElementById('opensci-query').value.trim() || 'mrna');
+          url = `https://an-priya-opensci-pulse.moonlightlabs.workers.dev/api/biotech/trials?q=${q}`;
         }
         const res = await fetch(url);
         const data = await res.json();
